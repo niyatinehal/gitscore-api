@@ -1,0 +1,40 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link "GitScore" [ref=e6] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e7]:
+          - link "Leaderboard" [ref=e8] [cursor=pointer]:
+            - /url: /leaderboard
+          - link "Companies" [ref=e9] [cursor=pointer]:
+            - /url: /companies
+          - link "Tests" [ref=e10] [cursor=pointer]:
+            - /url: /tests
+      - link "Sign in with GitHub" [ref=e12] [cursor=pointer]:
+        - /url: https://github.com/login/oauth/authorize?client_id=&scope=read:user
+        - img [ref=e13]
+        - text: Sign in with GitHub
+  - main [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - heading "Coding Tests" [level=1] [ref=e19]
+          - paragraph [ref=e20]: Practice your skills and prove your expertise
+        - link "My Results" [ref=e21] [cursor=pointer]:
+          - /url: /tests/results
+      - generic [ref=e22]:
+        - combobox [ref=e23]:
+          - option "All Categories" [selected]
+          - option "algorithms"
+          - option "javascript"
+          - option "typescript"
+          - option "system-design"
+        - combobox [ref=e24]:
+          - option "All Difficulties" [selected]
+          - option "Easy"
+          - option "Medium"
+          - option "Hard"
+  - button "Open Next.js Dev Tools" [ref=e32] [cursor=pointer]:
+    - img [ref=e33]
+  - alert [ref=e36]

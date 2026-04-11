@@ -1,0 +1,53 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link "GitScore" [ref=e6] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e7]:
+          - link "Leaderboard" [ref=e8] [cursor=pointer]:
+            - /url: /leaderboard
+          - link "Companies" [ref=e9] [cursor=pointer]:
+            - /url: /companies
+          - link "Tests" [ref=e10] [cursor=pointer]:
+            - /url: /tests
+      - link "Sign in with GitHub" [ref=e12] [cursor=pointer]:
+        - /url: https://github.com/login/oauth/authorize?client_id=&scope=read:user
+        - img [ref=e13]
+        - text: Sign in with GitHub
+  - main [ref=e15]:
+    - generic [ref=e117]:
+      - generic [ref=e119]:
+        - heading "Two Sum" [level=1] [ref=e120]
+        - generic [ref=e121]:
+          - generic [ref=e122]: algorithms
+          - generic [ref=e123]: easy
+          - generic [ref=e124]: 15 min time limit
+      - generic [ref=e125]:
+        - heading "Problem" [level=2] [ref=e126]
+        - paragraph [ref=e127]: "Given an array of integers `nums` and an integer `target`, return indices of the two numbers that add up to `target`. You may assume each input has exactly one solution."
+      - generic [ref=e128]:
+        - heading "Test Cases" [level=2] [ref=e129]
+        - generic [ref=e130]:
+          - generic [ref=e131]:
+            - generic [ref=e132]:
+              - text: "Input:"
+              - code [ref=e133]: "[2,7,11,15], 9"
+            - generic [ref=e134]:
+              - text: "Expected:"
+              - code [ref=e135]: "[0,1]"
+          - generic [ref=e136]:
+            - generic [ref=e137]:
+              - text: "Input:"
+              - code [ref=e138]: "[3,2,4], 6"
+            - generic [ref=e139]:
+              - text: "Expected:"
+              - code [ref=e140]: "[1,2]"
+          - generic [ref=e141]: Hidden test case
+      - generic [ref=e142]:
+        - heading "Your Solution" [level=2] [ref=e144]
+        - textbox [ref=e145]: "function twoSum(nums: number[], target: number): number[] { // Your code here }"
+      - generic [ref=e146]: Sign in with GitHub to submit your solution.
+  - button "Open Next.js Dev Tools" [ref=e32] [cursor=pointer]:
+    - img [ref=e33]
+  - alert [ref=e36]
