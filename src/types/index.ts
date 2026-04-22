@@ -11,6 +11,22 @@ export interface TopRepo {
   stars: number;
   language: string;
   description: string;
+  url: string;
+  forks: number;
+  isFork: boolean;
+}
+
+export interface TechStackScore {
+  stack: string;
+  score: number;
+  repoCount: number;
+}
+
+export interface ContributionEntry {
+  month: string;   // "2026-01"
+  commits: number;
+  prs: number;
+  reviews: number;
 }
 
 export interface GitHubUserResponse {

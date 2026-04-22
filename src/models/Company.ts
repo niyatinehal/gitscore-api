@@ -1,9 +1,14 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document, Types } from "mongoose";
 
-export interface IOpenRole {
+export type CompanySize = "startup" | "small" | "medium" | "large" | "enterprise";
+
+export interface IOpenRole extends Types.Subdocument {
   title: string;
   level: string;
   location: string;
+  minScore: number;
+  requiredStacks: string[];
+  isActive: boolean;
 }
 
 export interface ICompany extends Document {
@@ -11,10 +16,11 @@ export interface ICompany extends Document {
   logo: string;
   description: string;
   industry: string;
-  size: "startup" | "small" | "medium" | "large" | "enterprise";
+  size: CompanySize;
   techStack: string[];
-  openRoles: IOpenRole[];
+  openRoles: Types.DocumentArray<IOpenRole>;
   website: string;
+  isVerified: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -36,11 +42,21 @@ const CompanySchema = new Schema<ICompany>(
         title: { type: String, required: true },
         level: { type: String, required: true },
         location: { type: String, required: true },
+        minScore: { type: Number, default: 0 },
+        requiredStacks: [{ type: String }],
+        isActive: { type: Boolean, default: true },
       },
     ],
     website: { type: String, default: "" },
+    isVerified: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
+
+// Indexes for company-side search & filtering
+CompanySchema.index({ industry: 1 });
+CompanySchema.index({ size: 1 });
+CompanySchema.index({ techStack: 1 });
+CompanySchema.index({ name: "text", description: "text" });
 
 export const Company = mongoose.model<ICompany>("Company", CompanySchema);

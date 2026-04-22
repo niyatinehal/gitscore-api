@@ -8,6 +8,7 @@ import scoreRoutes from "./routes/score.routes";
 import companyRoutes from "./routes/company.routes";
 import testRoutes from "./routes/test.routes";
 import applicationRoutes from "./routes/application.routes";
+import companyUserRoutes from "./routes/companyUser.routes";
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use("/api/score", scoreRoutes);
 app.use("/api/companies", companyRoutes);
 app.use("/api/tests", testRoutes);
 app.use("/api/applications", applicationRoutes);
+app.use("/api/company-users", companyUserRoutes);
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", timestamp: new Date().toISOString() });

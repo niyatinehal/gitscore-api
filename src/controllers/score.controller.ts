@@ -27,8 +27,8 @@ export async function calculateScore(req: AuthRequest, res: Response): Promise<v
     Math.floor(Math.random() * 4) + 1
   );
   user.topRepos = [
-    { name: "awesome-project", stars: 120, language: "TypeScript", description: "A cool project" },
-    { name: "cli-tool", stars: 45, language: "Go", description: "CLI utility" },
+    { name: "awesome-project", stars: 120, language: "TypeScript", description: "A cool project", url: "https://github.com/example/awesome-project", forks: 15, isFork: false },
+    { name: "cli-tool", stars: 45, language: "Go", description: "CLI utility", url: "https://github.com/example/cli-tool", forks: 3, isFork: false },
   ];
   await user.save();
 

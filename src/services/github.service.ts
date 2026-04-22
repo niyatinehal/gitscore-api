@@ -64,8 +64,10 @@ export async function fetchGitHubRepos(
   const repos = (await res.json()) as Array<{
     name: string;
     stargazers_count: number;
+    forks_count: number;
     language: string | null;
     description: string | null;
+    html_url: string;
     fork: boolean;
   }>;
 
@@ -77,6 +79,9 @@ export async function fetchGitHubRepos(
       stars: r.stargazers_count,
       language: r.language ?? "Unknown",
       description: r.description ?? "",
+      url: r.html_url,
+      forks: r.forks_count,
+      isFork: r.fork,
     }));
 }
 

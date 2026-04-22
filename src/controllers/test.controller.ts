@@ -1,7 +1,11 @@
 import { Request, Response } from "express";
-import { CodingTest } from "../models/CodingTest";
+import { CodingTest, ITestCase } from "../models/CodingTest";
 import { TestResult } from "../models/TestResult";
 import { AuthRequest } from "../middleware/auth";
+import { CompanyAuthRequest } from "../middleware/companyAuth";
+
+const DIFFICULTIES = ["easy", "medium", "hard"] as const;
+type Difficulty = (typeof DIFFICULTIES)[number];
 
 export async function listTests(req: Request, res: Response): Promise<void> {
   const { category, difficulty } = req.query as Record<string, string>;
@@ -30,6 +34,102 @@ export async function getTest(req: Request, res: Response): Promise<void> {
   );
 
   res.json(sanitized);
+}
+
+export async function createTest(
+  req: CompanyAuthRequest,
+  res: Response
+): Promise<void> {
+  const {
+    title,
+    description,
+    category,
+    difficulty,
+    timeLimit,
+    starterCode,
+    testCases,
+  } = req.body as {
+    title?: string;
+    description?: string;
+    category?: string;
+    difficulty?: Difficulty;
+    timeLimit?: number;
+    starterCode?: string;
+    testCases?: ITestCase[];
+  };
+
+  if (!title || !description || !category || !difficulty || timeLimit === undefined) {
+    res.status(400).json({
+      error: "title, description, category, difficulty, and timeLimit are required",
+    });
+    return;
+  }
+
+  if (!DIFFICULTIES.includes(difficulty)) {
+    res.status(400).json({ error: "Invalid difficulty" });
+    return;
+  }
+
+  const test = await CodingTest.create({
+    title,
+    description,
+    category,
+    difficulty,
+    timeLimit,
+    starterCode: starterCode ?? "",
+    testCases: testCases ?? [],
+  });
+
+  res.status(201).json(test);
+}
+
+export async function updateTest(
+  req: CompanyAuthRequest,
+  res: Response
+): Promise<void> {
+  const updatable = [
+    "title",
+    "description",
+    "category",
+    "difficulty",
+    "timeLimit",
+    "starterCode",
+    "testCases",
+  ] as const;
+
+  const updates: Record<string, unknown> = {};
+  for (const field of updatable) {
+    if (field in req.body) updates[field] = (req.body as Record<string, unknown>)[field];
+  }
+
+  if (
+    updates.difficulty &&
+    !DIFFICULTIES.includes(updates.difficulty as Difficulty)
+  ) {
+    res.status(400).json({ error: "Invalid difficulty" });
+    return;
+  }
+
+  const test = await CodingTest.findByIdAndUpdate(req.params.id, updates, {
+    new: true,
+  });
+  if (!test) {
+    res.status(404).json({ error: "Test not found" });
+    return;
+  }
+  res.json(test);
+}
+
+export async function deleteTest(
+  req: CompanyAuthRequest,
+  res: Response
+): Promise<void> {
+  const test = await CodingTest.findByIdAndDelete(req.params.id);
+  if (!test) {
+    res.status(404).json({ error: "Test not found" });
+    return;
+  }
+  res.status(204).end();
 }
 
 export async function submitSolution(req: AuthRequest, res: Response): Promise<void> {
@@ -70,4 +170,16 @@ export async function getMyResults(req: AuthRequest, res: Response): Promise<voi
     .sort({ completedAt: -1 });
 
   res.json(results);
+}
+
+export async function getResult(req: AuthRequest, res: Response): Promise<void> {
+  const result = await TestResult.findById(req.params.id).populate(
+    "testId",
+    "title category difficulty"
+  );
+  if (!result || String(result.userId) !== req.userId) {
+    res.status(404).json({ error: "Result not found" });
+    return;
+  }
+  res.json(result);
 }
